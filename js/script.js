@@ -915,3 +915,127 @@ async function submitForm(e) {
         }, 1500);
     }
 }
+
+
+/* The Human Edge — page behaviour (replaces old script.js) */
+(function () {
+  'use strict';
+
+  // TODO: point this at your real registration endpoint
+  var ENDPOINT = '/api/register';
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Scroll reveal */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else {
+    rv.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  var form = $('f');
+  if (!form) return;
+
+  /* Conditional fields */
+  $('designation').addEventListener('change', function () {
+    var other = this.value === 'Other';
+    $('designationOtherWrap').hidden = !other;
+    $('designation_other').required = other;
+  });
+
+  $('papers').addEventListener('change', function () {
+    var yes = this.value === 'Yes';
+    $('paperLinkWrap').hidden = !yes;
+    $('paper_link').required = yes;
+    if (!yes) { $('paper_link').value = ''; $('paperLinkErr').textContent = ''; }
+  });
+
+  /* Validation */
+  function validate() {
+    var ok = true, first = null;
+    form.querySelectorAll('[required]').forEach(function (el) {
+      if (el.closest('[hidden]')) return;
+      var bad = !el.value.trim();
+      if (el.type === 'email' && !bad) bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value);
+      if (el.type === 'tel' && !bad) bad = el.value.replace(/\D/g, '').length < 8;
+      el.classList.toggle('bad', bad);
+      if (bad) { ok = false; first = first || el; }
+    });
+
+    var pl = $('paper_link');
+    if (!pl.closest('[hidden]')) {
+      var badUrl = !/^https?:\/\/\S+\.\S+/i.test(pl.value.trim());
+      $('paperLinkErr').textContent = badUrl ? 'Please enter a valid link starting with http:// or https://' : '';
+      pl.classList.toggle('bad', badUrl);
+      if (badUrl) { ok = false; first = first || pl; }
+    }
+
+    var t1 = $('topic1').value, t2 = $('topic2').value;
+    var same = t1 && t2 && t1 === t2;
+    $('topicErr').textContent = same ? 'Please choose a different second choice.' : '';
+    if (same) { ok = false; $('topic2').classList.add('bad'); first = first || $('topic2'); }
+
+    var consent = $('consent').checked;
+    $('consentError').hidden = consent;
+    $('consentCard').classList.toggle('has-error', !consent);
+    if (!consent) { ok = false; first = first || $('consent'); }
+
+    if (first) first.focus();
+    return ok;
+  }
+
+  form.addEventListener('input', function (e) { e.target.classList.remove('bad'); });
+  $('consent').addEventListener('change', function () {
+    $('consentError').hidden = this.checked;
+    $('consentCard').classList.toggle('has-error', !this.checked);
+  });
+
+  /* Submit */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = $('msg');
+    msg.className = 'err';
+    msg.textContent = '';
+
+    if ($('hp_field').value) return; // honeypot
+    if (!validate()) return;
+
+    var btn = $('go');
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+
+    var data = {};
+    new FormData(form).forEach(function (v, k) { if (k !== 'hp_field') data[k] = v; });
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json().catch(function () { return {}; }); })
+      .then(function () {
+        form.reset();
+        $('designationOtherWrap').hidden = true;
+        $('paperLinkWrap').hidden = true;
+        msg.className = 'msg ok';
+        msg.innerHTML = '<div class="success-card"><div class="success-content">' +
+          '<span class="success-eyebrow">REGISTRATION RECEIVED</span>' +
+          '<h3>Thank you for registering</h3>' +
+          '<p class="success-description">A confirmation has been sent to your email address.</p></div></div>';
+      })
+      .catch(function () {
+        msg.className = 'msg no';
+        msg.textContent = 'Something went wrong. Please try again or email humanedge@trinitycollege.in.';
+      })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = 'Register';
+      });
+  });
+})();
