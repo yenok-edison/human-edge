@@ -368,7 +368,7 @@
           </div>
           <div class="slot">
             <time>10:30 – 10:45</time>
-            <div><h4>Proof of Concept</h4>
+            <div><h4>Spotlight: Art as Intelligence (AI)</h4>
               <p>A live demonstration illustrating how arts education can translate ideas into practice.</p></div>
           </div>
           <div class="slot break">
@@ -378,7 +378,7 @@
           </div>
           <div class="slot">
             <time>11:15 – 12:15</time>
-            <div><h4>Panel 1: From Margins to Mainstream: Repositioning the Arts</h4>
+            <div><h4>Session 1: From Margins to Mainstream: Repositioning the Arts</h4>
               <p>A discussion on the practical realities of bringing arts education into mainstream school systems, including the opportunities, challenges and changes needed to make it happen.</p></div>
           </div>
         </div>
@@ -404,7 +404,7 @@
           </div>
           <div class="slot">
             <time>15:00 – 16:00</time>
-            <div><h4>Panel 2: Careers Without a Script: What Employers Actually Need and Want</h4>
+            <div><h4>Session 2: Careers Without a Script: What Employers Actually Need and Want</h4>
               <p>Exploring how the changing world of work is reshaping career pathways, and why creative, human and interdisciplinary capabilities matter across industries.</p></div>
           </div>
           <div class="slot">
@@ -562,11 +562,11 @@
               
             </div>
 
-            <div>
+            <!-- <div>
               <label for="colleagues">Colleagues Attending From Your School</label>
               <input type="number" id="colleagues" name="colleagues" min="0" max="50" placeholder="0">
               <div class="hint">Group bookings with a shared contact.</div>
-            </div>
+            </div> -->
 
             <div class="full" id="paperLinkWrap" hidden>
               <label for="paper_link">Link to Your Paper Submission <sup>*</sup></label>
@@ -593,28 +593,56 @@
         </div>
 
         <!-- CONSENT -->
+        
         <div class="consent-section">
           <div class="consent-heading">
             <h3>Consent</h3>
             <p>Please confirm before submitting your registration.</p>
           </div>
 
-          <div class="consent-card" id="consentCard">
-            <input type="checkbox" id="consent" name="consent">
-            <label for="consent">
+          <div class="consent-card" id="consentPrivacyCard">
+            <input type="checkbox"
+                  id="consentPrivacy"
+                  name="consent_privacy">
+
+            <label for="consentPrivacy">
               <span class="consent-title">Privacy Notice &amp; Data Use</span>
               <span class="consent-description">
-                I consent to the processing of my data in accordance with the event
-                <a href="https://www.trinitycollege.com/page/privacy" target="_blank" rel="noopener noreferrer"
-                  class="privacy-link">Privacy Notice</a>, under Indian data-protection law. *
+                I consent to the processing of my data in accordance
+                with the event
+                <a href="https://www.trinitycollege.com/page/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="privacy-link">Privacy Notice</a>,
+                under Indian data-protection law. *
               </span>
             </label>
           </div>
 
-          <p class="consent-error" id="consentError" role="alert" hidden>
-            Please accept the privacy notice before registering.
+          <div class="consent-card" id="consentTermsCard">
+            <input type="checkbox"
+                  id="consentTerms"
+                  name="consent_terms">
+
+            <label for="consentTerms">
+              <span class="consent-description">
+                I agree to the
+                <a href="https://www.trinitycollege.com/page/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="privacy-link">Terms &amp; Conditions</a>.
+              </span>
+            </label>
+          </div>
+
+          <p class="consent-error"
+            id="consentError"
+            role="alert"
+            hidden>
+            Please accept both declarations before registering.
           </p>
         </div>
+
 
         <div class="hp">
           <label for="hp_field">Leave this field empty</label>
