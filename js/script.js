@@ -40,10 +40,30 @@
     const privacyCard = $("consentPrivacyCard");
     const termsCard = $("consentTermsCard");
 
+    
     function showMessage(text, type = "error") {
         message.className = type === "success" ? "msg ok" : "msg no";
-        message.textContent = text;
+
+        message.setAttribute("role", type === "success" ? "status" : "alert");
+        message.setAttribute("aria-live", "polite");
+
+        if (type === "success") {
+            message.innerHTML = `
+                <div class="success-content">
+                    <div class="success-icon">
+                        &#10003;
+                    </div>
+                    <div class="success-text">
+                        <h3>Registration Successful!</h3>
+                        <p>${text}</p>
+                    </div>
+                </div>
+            `;
+        } else {
+            message.textContent = text;
+        }
     }
+
 
     function clearMessage() {
         message.className = "msg";
@@ -349,10 +369,16 @@
 
             showMessage(
                 result.ref
-                    ? `Thank you for registering. Your reference number is ${result.ref}.`
+                    ? `Our team will contact you shortly to facilitate payment and confirm your registration.`
                     : "Thank you. Your registration has been received.",
                 "success"
             );
+            // showMessage(
+            //     result.ref
+            //         ? `Thank you for registering. Your reference number is ${result.ref}.`
+            //         : "Thank you. Your registration has been received.",
+            //     "success"
+            // );
 
             message.scrollIntoView({
                 behavior: "smooth",
