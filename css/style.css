@@ -731,3 +731,202 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
         font-size: 13px;
     }
 }
+
+/* Consistent file input styling across browsers */
+.form input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 8px;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, .075);
+    font: inherit;
+    font-size: 14px;
+}
+
+.form input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 5px;
+    color: #50144a;
+    background: #f1e7f5;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   CROSS-BROWSER FORM STYLING
+   THE HUMAN EDGE
+========================================= */
+
+/* Form layout */
+.form,
+.form * {
+    box-sizing: border-box;
+}
+
+.form .fg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    width: 100%;
+}
+
+.form .fg > div {
+    min-width: 0;
+}
+
+.form .fg > .full {
+    grid-column: 1 / -1;
+}
+
+/* Labels */
+.form label {
+    display: block;
+    margin-bottom: 10px;
+    color: #f5edf5;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* All form controls */
+.form input:not([type="checkbox"]):not([type="file"]),
+.form select,
+.form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 14px 16px;
+
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    outline: none;
+    box-shadow: none;
+    transition: border-color 0.2s ease,
+                background-color 0.2s ease;
+}
+
+/* Placeholder */
+.form input::placeholder,
+.form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+    opacity: 1;
+}
+
+/* Select dropdown */
+.form select {
+    min-height: 60px;
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+.form select option {
+    color: #ffffff;
+    background-color: #50304f;
+}
+
+/* Accessibility textarea */
+.form textarea#accessibility {
+    width: 100%;
+    height: 110px;
+    min-height: 110px;
+    max-height: 300px;
+    padding: 14px 16px;
+
+    resize: vertical;
+    overflow-y: auto;
+
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Focus state */
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    border-color: #e8b9dc;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Disabled controls */
+.form input:disabled,
+.form select:disabled,
+.form textarea:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Consistent select arrow */
+.form select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
+    padding-right: 42px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+}
+
+/* Hints and validation messages */
+.form .hint {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form .err {
+    color: #ffb8b8;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* Respect hidden conditional fields */
+.form [hidden] {
+    display: none !important;
+}
+
+/* Mobile and tablet */
+@media (max-width: 700px) {
+    .form .fg {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .form .fg > .full {
+        grid-column: 1;
+    }
+
+    .form input:not([type="checkbox"]):not([type="file"]),
+    .form select,
+    .form textarea {
+        font-size: 16px;
+    }
+
+    .form textarea#accessibility {
+        height: 110px;
+        min-height: 110px;
+    }
+}
